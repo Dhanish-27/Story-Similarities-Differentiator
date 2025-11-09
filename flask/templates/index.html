@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Comparison Tool</title>
+    <style>
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+        .column {
+            width: 50%;
+            background-color: #f9f9f9;
+            padding: 10px;
+            overflow-y: auto;
+            max-height: 80vh;
+            border: 1px solid #ccc;
+        }
+        .diff {
+            background-color: #fbb;
+        }
+    </style>
+</head>
+<body>
+    <h2>Compare Two PDF Books</h2>
+    <form method="post" enctype="multipart/form-data">
+        <label>Select PDF 1:</label>
+        <input type="file" name="pdf1" required><br><br>
+        <label>Select PDF 2:</label>
+        <input type="file" name="pdf2" required><br><br>
+        <button type="submit">Compare</button>
+    </form>
+
+    {% if similarity is not none %}
+        <h3>Similarity: {{ similarity|round(2) }}%</h3>
+
+        <div class="container">
+            <div class="column">
+                <h4>Book 1</h4>
+                <div>{{ html1 | safe }}</div>
+            </div>
+            <div class="column">
+                <h4>Book 2</h4>
+                <div>{{ html2 | safe }}</div>
+            </div>
+        </div>
+    {% endif %}
+</body>
+</html>
